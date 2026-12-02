@@ -179,6 +179,32 @@ nav a {
     transition: opacity 120ms linear;
 }
 
+.hunt-image-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.hunt-image-wrapper img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.hunt-hotspot {
+    position: absolute;
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+}
+
+/* Remove or comment out this class once you're happy with the alignment 
+.hunt-hotspot--debug {
+    background-color: rgba(255, 105, 180, 0.25);
+    border: 2px solid hotpink;
+    box-sizing: border-box;
+}
+*/
 footer {
     grid-column: 1 / -1;
     background-color: #D9D9D9;

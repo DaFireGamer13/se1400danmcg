@@ -63,26 +63,22 @@
             purpose of this website: growing grass. Please refer to the picture below and the desctiption to the left.
         </p>
         <figure>
-            <picture>
-                <source media="(min-width: 768px)" srcset="gray_grass.jpg" type="image/jpg">
+            <div class="hunt-image-wrapper">
                 <img
-                src="gray_grass.jpg"
-                alt="Bland gray grass field with dark trees and a swing set in the middle distance"
-                width="800"
-                height="533"
-                usemap="#gray-grass-map"
-            >
-            <map name="gray-grass-map">
-                <!-- coords="x1,y1,x2,y2" for an 800x533 image; tune to match your exact image size -->
-                <area
-                    shape="rect"
-                    coords="304,293,496,352"
-                    href="#hunt-about-swings"
-                    alt="Hidden swing set"
-                    data-hunt-id="about-swings"
+                    src="gray_grass_small.jpg"
+                    alt="Bland gray grass field with dark trees and a swing set in the middle distance"
                 >
-            </map>
-            </picture>
+                <!-- Percentage coordinates based on 800x534:
+                     left: 278/800 = 34.75%, top: 292/534 = 54.68%,
+                     width: (502-278)/800 = 28%, height: (353-292)/534 = 11.42% -->
+                <a
+                    href="#hunt-about-swings"
+                    class="hunt-hotspot hunt-hotspot--debug"
+                    data-hunt-id="about-swings"
+                    aria-label="Hidden swing set"
+                    style="left: 34.75%; top: 54.68%; width: 28%; height: 11.42%;"
+                ></a>
+            </div>
             <figcaption class="cat-image-description">This is a picture of grass. Don't pay any attention
                 to the trees or the swings, just the simple, boring, gray grass.
             </figcaption>
