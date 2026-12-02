@@ -179,6 +179,10 @@ nav a {
     transition: opacity 120ms linear;
 }
 
+.pointless-contact-form {
+    text-align: left;
+}
+
 .hunt-image-wrapper {
     position: relative;
     display: inline-block;
