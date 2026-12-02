@@ -41,7 +41,8 @@ h1 {
     color: #656565;
 }
 
-.nav-toggle, .nav-toggle-label {
+.nav-toggle,
+.nav-toggle-label {
     display: none;
 }
 
@@ -170,7 +171,7 @@ nav a {
     font-weight: bold;
 }
 
-.rating-response span + span {
+.rating-response span+span {
     position: absolute;
     inset: 0;
 }
@@ -258,6 +259,7 @@ footer {
 }
 */
 @media (max-width: 992px) {
+
     /*
     nav ul {
         gap: 0.5rem;
@@ -268,11 +270,13 @@ footer {
         width: 768px;
         padding: 10px;
     }
+
     .additional-details {
         grid-column: 1 / -1;
         width: 768px;
         padding: 10px;
     }
+
     /*
     body {
         grid-template-columns: minmax(0px, 1fr) repeat(4, minmax(0, 175px)) minmax(0px, 1fr);
@@ -299,7 +303,9 @@ footer {
         flex-direction: column;
         align-items: center;
         padding: 10px 20px;
-    }/*
+    }
+
+    /*
     nav ul {
         display: flex;
         flex-direction: column;
@@ -316,12 +322,14 @@ footer {
         color: #333;
         margin-top: 10px;
     }
+
     .nav-toggle {
         /*display: none;*/
         position: absolute;
         opacity: 0;
         pointer-events: none;
     }
+
     #main-nav ul {
         display: none;
         flex-direction: column;
@@ -330,23 +338,29 @@ footer {
         width: 100%;
         align-items: center;
     }
-    #main-nav li, #main-nav a {
+
+    #main-nav li,
+    #main-nav a {
         display: block;
         height: auto;
         width: 100%;
         text-align: center;
     }
+
     #main-nav a {
         padding: 8px;
     }
-    #main-nav .nav-toggle:checked ~ ul {
+
+    #main-nav .nav-toggle:checked~ul {
         display: flex;
     }
+
     body {
         /*grid-template-columns: minmax(0px, 1fr) repeat(2, minmax(0, 175px)) minmax(0px, 1fr);*/
         padding-left: 20px;
         padding-right: 20px;
     }
+
     .main-content {
         grid-column: 1 / -1;
         width: 100%;
@@ -357,12 +371,16 @@ footer {
         width: 100%;
         padding: 10px;
     }
-    header, .boring-pic, footer {
+
+    header,
+    .boring-pic,
+    footer {
         /*grid-column: 1 / -1;*/
         margin-left: -20px;
         margin-right: -20px;
     }
 }
+
 /*
 @media (max-width: 480px) {
     body {
