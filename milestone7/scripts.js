@@ -85,6 +85,21 @@ if (HUNT_TARGETS.length > 0) {
     });
   });
 }
+
+const contactForm = document.getElementById("pointless-contact-form");
+const formStatus = document.getElementById("pointless-form-status");
+
+if (contactForm && formStatus) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    formStatus.textContent =
+      "Thank you for your info! You wasted another few minutes of your life! The website didn't remember that.";
+    formStatus.hidden = false;
+    contactForm.reset();
+  });
+}
+
+
 /*
 const mappedImg = document.querySelector('img[usemap="#gray-grass-map"]');
 const area = document.querySelector('map area[shape="rect"]');

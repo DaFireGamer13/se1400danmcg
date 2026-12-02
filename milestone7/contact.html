@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Website</title>
+    <title>Contact | The Website</title>
     <link rel="stylesheet" href="style.css">
+    <script src="scripts.js" defer></script>
 </head>
 
 <body>
@@ -25,12 +26,86 @@
             </ul>
         </nav>
     </header>
+    <!--main content here-->
+    <main class="main-content">
+        <h2>About Meself:</h2>
+        <figure>
+            <div class="hunt-image-wrapper">
+                <img
+                    src="me_pic_lol_smol.jpg"
+                    alt="My beautiful face (profile picture)"
+                >
+                <!-- Percentage coordinates based on 800x534:
+                     left: 278/800 = 34.75%, top: 292/534 = 54.68%,
+                     width: (502-278)/800 = 28%, height: (353-292)/534 = 11.42% -->
+                <a
+                    href="#hunt-about-swings"
+                    class="hunt-hotspot hunt-hotspot--debug"
+                    data-hunt-id="contact-nose"
+                    aria-label="Hidden smell"
+                    style="left: 34.75%; top: 54.68%; width: 28%; height: 11.42%;"
+                ></a>
+            </div>
+        </figure>
+        <p>This is me, a very smart young lad who made this beautiful garbage of
+            a website. I like video games, burgers/spicy chicken sandwiches, my 
+            family, soundtrack music, etc. I am currently a Sophomore, going into
+            my Junior year next semester, of college. I am studying Software Development
+            in hopes of going into the video game industry and making my own video games
+            (or modding current ones, either way). I wish to make this website experience
+            as boring and pointless as possible so that you question your reasoning as to
+            why you decided to click on that link in the first place. I hope you (don't)
+            enjoy your time here! Happy pointless viewing!
+        </p>
+        <h2>How to contact me (or not, whatever you prefer)</h2>
+        <p>You can either contact me through this pointless form on the right
+            (which doesn't actually work so don't do it), or you can click the
+            social media text at the bottom of this page to go to my Facebook
+            profile. I do also have a phone number and email, but I'm still deciding
+            if I want to put those here or not...
+        </p>
+        <p>just kidding here they are :P</p>
+        <p>Phone:</p>
+        <a href="tel:+15551234567">(435) 524-8273</a>
+        <p>Email:</p>
+        <a href="mailto:lolYouThought@gmail.com">dan@gmail.com</a>
+
+        <!-- Hidden completion banner (populated by scripts.js) -->
+        <div id="hunt-complete-banner" role="status" aria-live="polite" hidden></div>
+    </main>
+    <aside class="additional-details">
+        <h2>Pointless Contact Form</h2>
+        <form id="pointless-contact-form">
+            <div>
+                <label for="visitor-name">Your Name (Optional, I'll forget it anyway):</label>
+                <input type="text" id="visitor-name" name="visitorName" autocomplete="name">
+            </div>
+
+            <div>
+                <label for="visitor-email">Your Email (Also pointless):</label>
+                <input type="email" id="visitor-email" name="visitorEmail" autocomplete="email">
+            </div>
+
+            <div>
+                <label for="visitor-message">Why Did You Come Here?</label>
+                <textarea id="visitor-message" name="visitorMessage" rows="4"></textarea>
+            </div>
+
+            <button type="submit">Submit Nothing</button>
+        </form>
+
+        <p id="pointless-form-status" role="status" aria-live="polite" hidden></p>
+    </aside>
     <footer>
         <nav class="footer-links" aria-label="Footer">
             <ul>
                 <li><a href="contact.html">Contact Me</a></li>
                 <li><a href="https://www.facebook.com/DaFireGamer13">Social Media</a></li>
                 <li><a href="references.html">Actually Good Websites</a></li>
+                <!-- Prize link stays hidden until all scavenger hunt items are found -->
+                <li id="prize-link-item" hidden>
+                    <a id="prize-link" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Here's your prize!</a>
+                </li>
             </ul>
         </nav>
         <p>&copy; 2026 Daniel McGary.</p>
