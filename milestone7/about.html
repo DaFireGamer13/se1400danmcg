@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | The Website</title>
     <link rel="stylesheet" href="style.css">
+    <script src="scripts.js" defer></script>
 </head>
 
 <body>
@@ -52,6 +53,9 @@
             gray grass was ultimately a waste of your time and you never should have come here in the first place.
             Congratulations, I have now wasted a few minutes of your day. Now actually go touch grass, preferably not gray.
         </p>
+
+        <!-- Hidden completion banner (populated by scripts.js) -->
+        <div id="hunt-complete-banner" role="status" aria-live="polite" hidden></div>
     </main>
     <aside class="additional-details">
         <h2>What else is there?</h2>
@@ -61,7 +65,23 @@
         <figure>
             <picture>
                 <source media="(min-width: 768px)" srcset="gray_grass.jpg" type="image/jpg">
-                <img src="gray_grass.jpg" alt="gray-grass">
+                <img
+                src="gray_grass.jpg"
+                alt="Bland gray grass field with dark trees and a swing set in the middle distance"
+                width="800"
+                height="533"
+                usemap="#gray-grass-map"
+            >
+            <map name="gray-grass-map">
+                <!-- coords="x1,y1,x2,y2" for an 800x533 image; tune to match your exact image size -->
+                <area
+                    shape="rect"
+                    coords="304,293,496,352"
+                    href="#hunt-about-swings"
+                    alt="Hidden swing set"
+                    data-hunt-id="about-swings"
+                >
+            </map>
             </picture>
             <figcaption class="cat-image-description">This is a picture of grass. Don't pay any attention
                 to the trees or the swings, just the simple, boring, gray grass.
@@ -74,6 +94,10 @@
                 <li><a href="contact.html">Contact Me</a></li>
                 <li><a href="https://www.facebook.com/DaFireGamer13">Social Media</a></li>
                 <li><a href="references.html">Actually Good Websites</a></li>
+                <!-- Prize link stays hidden until all scavenger hunt items are found -->
+                <li id="prize-link-item" hidden>
+                    <a id="prize-link" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Here's your prize!</a>
+                </li>
             </ul>
         </nav>
         <p>&copy; 2026 Daniel McGary.</p>
