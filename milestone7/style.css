@@ -203,7 +203,26 @@ nav a {
     border: none;
 }
 
-/* Remove or comment out this class once you're happy with the alignment 
+.time-wasted-label {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.time-wasted-readout {
+    font-size: 1.75rem;
+    font-weight: bold;
+    line-height: 1.25;
+    margin: 0.5rem 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-wasted-note {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* 
 .hunt-hotspot--debug {
     background-color: rgba(255, 105, 180, 0.25);
     border: 2px solid hotpink;

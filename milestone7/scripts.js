@@ -215,6 +215,53 @@ if (PIE_CANVAS) {
     }
 }
 
+const TIME_WASTED_DISPLAY = document.getElementById("time-wasted-display");
+const TIME_WASTED_KEY = "boringSiteVisitStartTime";
+
+function getOrCreateStartTime() {
+  try {
+    const existing = sessionStorage.getItem(TIME_WASTED_KEY);
+    if (existing) {
+      const parsed = Number(existing);
+      if (!Number.isNaN(parsed) && parsed > 0) {
+        return parsed;
+      }
+    }
+    const now = Date.now();
+    sessionStorage.setItem(TIME_WASTED_KEY, String(now));
+    return now;
+  } catch {
+    return Date.now();
+  }
+}
+
+function formatDuration(ms) {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return `${hours} hours, ${minutes} minutes, ${seconds} seconds`;
+}
+
+const visitStartTime = getOrCreateStartTime();
+
+if (TIME_WASTED_DISPLAY) {
+  const updateTimerDisplay = () => {
+    TIME_WASTED_DISPLAY.textContent = formatDuration(Date.now() - visitStartTime);
+  };
+
+  updateTimerDisplay();
+  setInterval(updateTimerDisplay, 1000);
+}
+
+window.addEventListener("pagehide", () => {
+  try {
+    sessionStorage.removeItem(TIME_WASTED_KEY);
+  } catch {
+    // Ignore storage errors on unload
+  }
+});
+
 /*
 const mappedImg = document.querySelector('img[usemap="#gray-grass-map"]');
 const area = document.querySelector('map area[shape="rect"]');
