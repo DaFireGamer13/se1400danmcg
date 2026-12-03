@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Website</title>
+    <title>References | The Website</title>
     <link rel="stylesheet" href="style.css">
     <script src="scripts.js" defer></script>
 </head>
@@ -26,6 +26,120 @@
             </ul>
         </nav>
     </header>
+    <!--main content here-->
+    <main class="main-content">
+        <h2>Reference Websites (That Are Actually Doing Something)</h2>
+        <p>
+            So, of course I didn't come up with this website from literally nothing.
+            I had some inspiration from these websites below that I based some of my
+            elements from, and also because I use these sites basically all the time.
+            Feel free to explore these at your own leisure.
+        </p>
+        <p>...or maybe you came here because my boring site did its job and now
+            you want out. That's one point for me!
+        </p>
+        <article>
+            <h3><a href="https://www.nintendo.com" target="_blank" rel="noopener noreferrer">Nintendo (nintendo.com)</a>
+            </h3>
+            <p>This is a video game company specializing in family-friendly content,
+                and their website reflects this ideal greatly! It is much more colorful,
+                interactive, and refined than this website will ever be. Their example
+                would be much better than this site (but be careful "peeking under the
+                hood because Nintendo is VERY touchy about their IP. Please obey copyright laws.")
+            </p>
+        </article>
+
+        <article>
+            <h3><a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube (youtube.com)</a>
+            </h3>
+            <p>This is where I've wasted countless hours of my life. This is an amazing tool
+                to help you upload videos you want to share with the world! It is also most
+                likely the biggest time-waster in existence, and the website knows that. Be
+                careful of how you spend your time here...
+            </p>
+        </article>
+
+        <article>
+            <h3><a href="https://kahoot.it" target="_blank" rel="noopener noreferrer">Kahoot! (kahoot.it)</a></h3>
+            <p>This is a fun little site for people to create custom quizzes and then play
+                those quizzes in a classroom-like setting. Have fun making questions that
+                make your friend's heads explode and then roast each other about who got the
+                most points and won, and brag about being the best quiz master of all time.
+            </p>
+            <p>...if you want to lose your friendships quickly :P</p>
+        </article>
+
+        <article>
+            <h3><a href="https://utahtech.edu" target="_blank" rel="noopener noreferrer">Utah Tech University
+                    (utahtech.edu)</a></h3>
+            <p>This is the main website for Utah Tech University, and is how I learned to make
+                websites. Matt Kearl is a cool guy, you should take his Web Development class.
+            </p>
+        </article>
+
+        <article>
+            <h3><a href="https://www.desmos.com" target="_blank" rel="noopener noreferrer">Desmos (desmos.com)</a></h3>
+            <p>This website is really cool if you're a math nerd who likes making geometry dash
+                level recreations with a near endless amount of hours spent calculating every
+                single frame of an animation that'll be around 2-3 minutes.
+            </p>
+            <p>Otherwise don't even bother with this website. It'll hurt your head pretty quickly.</p>
+        </article>
+
+        <figure>
+            <div class="hunt-image-wrapper">
+                <img src="website_pic.jpg" alt="A computer showing a random website">
+                <a href="#hunt-ref-item" class="hunt-hotspot hunt-hotspot--debug" data-hunt-id="ref-item"
+                    aria-label="Hidden page" style="left: 10%; top: 10%; width: 10%; height: 10%;"></a>
+            </div>
+            <figcaption class="cat-image-description">A thrillingly average reference visual.</figcaption>
+        </figure>
+
+        <div id="hunt-complete-banner" role="status" aria-live="polite" hidden></div>
+    </main>
+    <aside class="additional-details">
+        <h2>Favorite Reference Survey</h2>
+        <p>Vote for your favorite reference site below. Results save locally in your browser and update the chart.</p>
+
+        <form id="reference-survey-form">
+            <fieldset>
+                <legend>Which one is your favorite?</legend>
+
+                <div>
+                    <input type="radio" id="fav-nintendo" name="favoriteSite" value="nintendo.com" checked>
+                    <label for="fav-nintendo">nintendo.com</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="fav-youtube" name="favoriteSite" value="youtube.com">
+                    <label for="fav-youtube">youtube.com</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="fav-kahoot" name="favoriteSite" value="kahoot.it">
+                    <label for="fav-kahoot">kahoot.it</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="fav-utahtech" name="favoriteSite" value="utahtech.edu">
+                    <label for="fav-utahtech">utahtech.edu</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="fav-desmos" name="favoriteSite" value="desmos.com">
+                    <label for="fav-desmos">desmos.com</label>
+                </div>
+            </fieldset>
+
+            <button type="submit">Cast Vote</button>
+        </form>
+
+        <p id="survey-status" role="status" aria-live="polite" hidden></p>
+
+        <canvas id="reference-pie-chart" width="280" height="280"
+            aria-label="Pie chart of favorite reference websites"></canvas>
+        <ul id="reference-chart-legend"></ul>
+    </aside>
     <footer>
         <nav class="footer-links" aria-label="Footer">
             <ul>

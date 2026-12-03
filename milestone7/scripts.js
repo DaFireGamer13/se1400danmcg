@@ -99,6 +99,121 @@ if (contactForm && formStatus) {
     });
 }
 
+const SURVEY_FORM = document.getElementById("reference-survey-form");
+const SURVEY_STATUS = document.getElementById("survey-status");
+const PIE_CANVAS = document.getElementById("reference-pie-chart");
+const PIE_LEGEND = document.getElementById("reference-chart-legend");
+
+const SURVEY_STORAGE_KEY = "boringSiteReferenceVotes";
+
+const SITE_OPTIONS = [
+    { key: "nintendo.com", label: "nintendo.com", color: "hotpink", initialVotes: 3 },
+    { key: "youtube.com", label: "youtube.com", color: "royalblue", initialVotes: 4 },
+    { key: "kahoot.it", label: "kahoot.it", color: "mediumseagreen", initialVotes: 2 },
+    { key: "utahtech.edu", label: "utahtech.edu", color: "goldenrod", initialVotes: 3 },
+    { key: "desmos.com", label: "desmos.com", color: "mediumpurple", initialVotes: 2 }
+];
+
+function loadVotes() {
+    const defaults = {};
+    SITE_OPTIONS.forEach((opt) => {
+        defaults[opt.key] = opt.initialVotes;
+    });
+
+    try {
+        const raw = localStorage.getItem(SURVEY_STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        SITE_OPTIONS.forEach((opt) => {
+            if (typeof parsed[opt.key] === "number" && parsed[opt.key] >= 0) {
+                defaults[opt.key] = parsed[opt.key];
+            }
+        });
+    } catch {
+        // Fall back to default counts if storage is blocked
+    }
+    return defaults;
+}
+
+function saveVotes(votes) {
+    try {
+        localStorage.setItem(SURVEY_STORAGE_KEY, JSON.stringify(votes));
+    } catch {
+        // Ignore storage write errors
+    }
+}
+
+function renderPieChart(votes) {
+    if (!PIE_CANVAS) return;
+    const ctx = PIE_CANVAS.getContext("2d");
+    if (!ctx) return;
+
+    const total = SITE_OPTIONS.reduce((sum, opt) => sum + (votes[opt.key] || 0), 0);
+    const width = PIE_CANVAS.width;
+    const height = PIE_CANVAS.height;
+    const radius = Math.min(width, height) / 2 - 14;
+    const centerX = width / 2;
+    const centerY = height / 2;
+
+    ctx.clearRect(0, 0, width, height);
+
+    let startAngle = -Math.PI / 2;
+
+    SITE_OPTIONS.forEach((opt) => {
+        const count = votes[opt.key] || 0;
+        const sliceAngle = total > 0 ? (count / total) * Math.PI * 2 : 0;
+
+        if (sliceAngle > 0) {
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle);
+            ctx.closePath();
+            ctx.fillStyle = opt.color;
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            startAngle += sliceAngle;
+        }
+    });
+
+    if (PIE_LEGEND) {
+        PIE_LEGEND.innerHTML = "";
+        SITE_OPTIONS.forEach((opt) => {
+            const count = votes[opt.key] || 0;
+            const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+            const li = document.createElement("li");
+            li.textContent = `${opt.label}: ${count} vote${count === 1 ? "" : "s"} (${pct}%)`;
+            li.style.color = opt.color;
+            li.style.fontWeight = "bold";
+            PIE_LEGEND.appendChild(li);
+        });
+    }
+}
+
+if (PIE_CANVAS) {
+    let currentVotes = loadVotes();
+    renderPieChart(currentVotes);
+
+    if (SURVEY_FORM) {
+        SURVEY_FORM.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const selected = SURVEY_FORM.querySelector('input[name="favoriteSite"]:checked');
+            if (!selected) return;
+
+            const choice = selected.value;
+            currentVotes = loadVotes();
+            currentVotes[choice] = (currentVotes[choice] || 0) + 1;
+            saveVotes(currentVotes);
+            renderPieChart(currentVotes);
+
+            if (SURVEY_STATUS) {
+                SURVEY_STATUS.textContent = `Recorded a vote for ${choice}. Thrilling democracy in action.`;
+                SURVEY_STATUS.hidden = false;
+            }
+        });
+    }
+}
 
 /*
 const mappedImg = document.querySelector('img[usemap="#gray-grass-map"]');
