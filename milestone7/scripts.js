@@ -219,83 +219,83 @@ const TIME_WASTED_DISPLAY = document.getElementById("time-wasted-display");
 const TIME_WASTED_KEY = "boringSiteVisitStartTime";
 
 const PROJECT_PAGES = new Set([
-  "index.html",
-  "about.html",
-  "contact.html",
-  "references.html",
-  "why.html",
-  ""
+    "index.html",
+    "about.html",
+    "contact.html",
+    "references.html",
+    "why.html",
+    ""
 ]);
 
 function isInternalProjectUrl(rawHref) {
-  if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) {
-    return true;
-  }
-  try {
-    const targetUrl = new URL(rawHref, window.location.href);
-    if (targetUrl.origin !== window.location.origin) {
-      return false;
+    if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) {
+        return true;
     }
-    const lastSegment = targetUrl.pathname.split("/").pop().toLowerCase();
-    return PROJECT_PAGES.has(lastSegment);
-  } catch {
-    return false;
-  }
+    try {
+        const targetUrl = new URL(rawHref, window.location.href);
+        if (targetUrl.origin !== window.location.origin) {
+            return false;
+        }
+        const lastSegment = targetUrl.pathname.split("/").pop().toLowerCase();
+        return PROJECT_PAGES.has(lastSegment);
+    } catch {
+        return false;
+    }
 }
 
 function getOrCreateStartTime() {
-  try {
-    const existing = sessionStorage.getItem(TIME_WASTED_KEY);
-    if (existing) {
-      const parsed = Number(existing);
-      if (!Number.isNaN(parsed) && parsed > 0) {
-        return parsed;
-      }
+    try {
+        const existing = sessionStorage.getItem(TIME_WASTED_KEY);
+        if (existing) {
+            const parsed = Number(existing);
+            if (!Number.isNaN(parsed) && parsed > 0) {
+                return parsed;
+            }
+        }
+        const now = Date.now();
+        sessionStorage.setItem(TIME_WASTED_KEY, String(now));
+        return now;
+    } catch {
+        return Date.now();
     }
-    const now = Date.now();
-    sessionStorage.setItem(TIME_WASTED_KEY, String(now));
-    return now;
-  } catch {
-    return Date.now();
-  }
 }
 
 function clearStartTime() {
-  try {
-    sessionStorage.removeItem(TIME_WASTED_KEY);
-  } catch {
-    // Ignore storage errors
-  }
+    try {
+        sessionStorage.removeItem(TIME_WASTED_KEY);
+    } catch {
+        // Ignore storage errors
+    }
 }
 
 function formatDuration(ms) {
-  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return `${hours} hours, ${minutes} minutes, ${seconds} seconds`;
+    const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return `${hours} hours, ${minutes} minutes, ${seconds} seconds`;
 }
 
 // Starts immediately on whichever page of the site the user opens first
 const visitStartTime = getOrCreateStartTime();
 
 if (TIME_WASTED_DISPLAY) {
-  const updateTimerDisplay = () => {
-    TIME_WASTED_DISPLAY.textContent = formatDuration(Date.now() - visitStartTime);
-  };
+    const updateTimerDisplay = () => {
+        TIME_WASTED_DISPLAY.textContent = formatDuration(Date.now() - visitStartTime);
+    };
 
-  updateTimerDisplay();
-  setInterval(updateTimerDisplay, 1000);
+    updateTimerDisplay();
+    setInterval(updateTimerDisplay, 1000);
 }
 
 // Reset only when clicking a link that leaves this website for an external site
 document.addEventListener("click", (event) => {
-  const link = event.target.closest("a[href]");
-  if (!link) return;
-  const href = link.getAttribute("href");
-  if (!isInternalProjectUrl(href)) {
-    clearStartTime();
-  }
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!isInternalProjectUrl(href)) {
+        clearStartTime();
+    }
 });
 /*
 const TIME_WASTED_DISPLAY = document.getElementById("time-wasted-display");
