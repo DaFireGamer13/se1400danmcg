@@ -60,14 +60,26 @@
             vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc
             posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra
             inceptos himenaeos.</p>
-
+        <!-- Hidden completion banner (populated by scripts.js) -->
+        <div id="hunt-complete-banner" role="status" aria-live="polite" hidden></div>
     </main>
     <aside class="additional-details">
         <figure>
+            <!--
             <picture>
                 <source media="(min-width: 768px)" srcset="cat_image.png" type="image/png">
                 <img src="cat_image.png" alt="Cat">
             </picture>
+            -->
+            <div class="hunt-image-wrapper">
+                <img src="cat_image.png"
+                    alt="Bland gray grass field with dark trees and a swing set in the middle distance">
+                <!-- Percentage coordinates based on 800x534:
+                     left: 278/800 = 34.75%, top: 292/534 = 54.68%,
+                     width: (502-278)/800 = 28%, height: (353-292)/534 = 11.42% -->
+                <a href="#hunt-index-cat" class="hunt-hotspot hunt-hotspot--debug" data-hunt-id="kitty-kat"
+                    aria-label="boop da nose" style="left: 34.75%; top: 54.68%; width: 28%; height: 11.42%;"></a>
+            </div>
             <figcaption class="cat-image-description">Ok, here’s a cute kitty cat so it’s not all drab.</figcaption>
         </figure>
         <div class="feedback">
